@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "WagglePet",
+    "slug": "wagglepet",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "wagglepet",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FAFCFF"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.wagglepet.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FAFCFF"
+      },
+      "package": "com.wagglepet.app"
+    },
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
