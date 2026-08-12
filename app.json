@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "WagglePet",
-    "slug": "wagglepet",
+    "name": "AppDevelopmentBeta",
+    "slug": "app-development-beta",
     "version": "1.0.0",
     "orientation": "portrait",
-    "scheme": "wagglepet",
+    "scheme": "appdevbeta",
     "userInterfaceStyle": "light",
     "icon": "./assets/icon.png",
     "splash": {
@@ -14,18 +14,42 @@
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.wagglepet.app"
+      "bundleIdentifier": "com.appdevbeta.app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FAFCFF"
       },
-      "package": "com.wagglepet.app"
+      "package": "com.appdevbeta.app"
     },
-    "plugins": ["expo-router"],
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Waggle necesita acceso a tu cámara para tomar la foto del seguimiento semanal de tu mascota adoptada."
+        }
+      ]
+    ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "e5acae30-6b6d-4b03-8f77-d621ba2f7b79"
+      }
+    },
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/e5acae30-6b6d-4b03-8f77-d621ba2f7b79"
+    },
+    "owner": "appmovilpet"
   }
 }

@@ -15,7 +15,7 @@ export default function Index() {
   }
 
   if (session) {
-    return <Redirect href={"/(tabs)/match" as any} />;
+    return <Redirect href={"/hub" as any} />;
   }
 
   return <Redirect href={"/(auth)/welcome" as any} />;

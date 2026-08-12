@@ -1,30 +1,13 @@
-import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator, ScrollView } from 'react-native';
 import { useState } from 'react';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useOnboardingStore } from '@/store/onboardingStore';
+import { OnboardingProgressBar } from '@/components/OnboardingProgressBar';
 
-const TOTAL_STEPS = 5;
-const STEP = 5;
+const STEP = 9;
 const PHOTO_SLOTS = 6;
-
-function ProgressBar() {
-  return (
-    <View style={pb.wrap}>
-      {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
-        <View key={i} style={[pb.segment, i < STEP ? pb.active : pb.inactive]} />
-      ))}
-    </View>
-  );
-}
-
-const pb = StyleSheet.create({
-  wrap: { flexDirection: 'row', gap: 4, paddingHorizontal: 28, marginBottom: 24 },
-  segment: { flex: 1, height: 3, borderRadius: 2 },
-  active: { backgroundColor: '#F7931E' },
-  inactive: { backgroundColor: '#e0e0e0' },
-});
 
 export default function PetPhotosScreen() {
   const petName = useOnboardingStore((s) => s.petName);
@@ -49,7 +32,7 @@ export default function PetPhotosScreen() {
     // TODO: guardar en Supabase
     setTimeout(() => {
       setSaving(false);
-      router.replace('/(tabs)/match' as any);
+      router.replace('/hub' as any);
     }, 1000);
   };
 
@@ -61,9 +44,9 @@ export default function PetPhotosScreen() {
           <Text style={styles.backArrow}>←</Text>
         </TouchableOpacity>
 
-        <ProgressBar />
+        <OnboardingProgressBar step={STEP} />
 
-        <View style={styles.content}>
+        <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           <Text style={styles.title}>
             Agrega fotos{'\n'}de {petName || 'tu mascota'}
           </Text>
@@ -92,7 +75,7 @@ export default function PetPhotosScreen() {
           <Text style={styles.hint}>
             📷 La integración con la galería se activa al instalar expo-image-picker.
           </Text>
-        </View>
+        </ScrollView>
 
         <View style={styles.bottomArea}>
           <TouchableOpacity
@@ -119,7 +102,7 @@ const styles = StyleSheet.create({
   safe: { flex: 1 },
   backBtn: { marginTop: 8, marginLeft: 20, width: 44, height: 44, justifyContent: 'center' },
   backArrow: { fontSize: 22, color: '#333' },
-  content: { flex: 1, paddingHorizontal: 28, paddingTop: 8 },
+  content: { paddingHorizontal: 28, paddingTop: 8, paddingBottom: 24 },
   title: { fontSize: 28, fontWeight: '700', color: '#1a1a1a', lineHeight: 36, marginBottom: 8 },
   subtitle: { fontSize: 14, color: '#888', marginBottom: 24 },
   grid: {

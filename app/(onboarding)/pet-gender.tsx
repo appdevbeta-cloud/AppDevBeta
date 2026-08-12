@@ -4,31 +4,14 @@ import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useOnboardingStore } from '@/store/onboardingStore';
+import { OnboardingProgressBar } from '@/components/OnboardingProgressBar';
 
-const TOTAL_STEPS = 5;
-const STEP = 4;
+const STEP = 5;
 
 const GENDERS = [
   { id: 'male',   label: 'Macho', emoji: '♂️' },
   { id: 'female', label: 'Hembra', emoji: '♀️' },
 ];
-
-function ProgressBar() {
-  return (
-    <View style={pb.wrap}>
-      {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
-        <View key={i} style={[pb.segment, i < STEP ? pb.active : pb.inactive]} />
-      ))}
-    </View>
-  );
-}
-
-const pb = StyleSheet.create({
-  wrap: { flexDirection: 'row', gap: 4, paddingHorizontal: 28, marginBottom: 24 },
-  segment: { flex: 1, height: 3, borderRadius: 2 },
-  active: { backgroundColor: '#F7931E' },
-  inactive: { backgroundColor: '#e0e0e0' },
-});
 
 export default function PetGenderScreen() {
   const petName = useOnboardingStore((s) => s.petName);
@@ -39,7 +22,7 @@ export default function PetGenderScreen() {
   const handleNext = () => {
     if (!selected) return;
     setPetGender(selected, showInProfile);
-    router.push('/(onboarding)/pet-photos' as any);
+    router.push('/(onboarding)/pet-sterilization' as any);
   };
 
   return (
@@ -50,7 +33,7 @@ export default function PetGenderScreen() {
           <Text style={styles.backArrow}>←</Text>
         </TouchableOpacity>
 
-        <ProgressBar />
+        <OnboardingProgressBar step={STEP} />
 
         <View style={styles.content}>
           <Text style={styles.title}>¿Cuál es el género{'\n'}de {petName || 'tu mascota'}?</Text>

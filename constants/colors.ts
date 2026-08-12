@@ -1,4 +1,4 @@
-// Paleta de colores oficial WagglePet
+// Paleta de colores oficial AppDevelopmentBeta
 // Basada en el logo: azul principal + naranja + azul marino
 
 export const Colors = {

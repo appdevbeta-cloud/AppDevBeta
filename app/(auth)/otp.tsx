@@ -56,7 +56,7 @@ export default function OtpScreen() {
 
   const handleVerify = () => {
     if (!isComplete) return;
-    router.push('/(auth)/captcha' as any);
+    router.push({ pathname: '/(auth)/captcha' as any, params: { phone } });
   };
 
   const handleResend = () => {
@@ -105,13 +105,14 @@ export default function OtpScreen() {
 
           <View style={styles.resendRow}>
             <Text style={styles.resendText}>
-              ¿No recibiste nada? No te preocupes, intentemos de nuevo.{'\n'}
-            </Text>
-            <TouchableOpacity onPress={handleResend} disabled={countdown > 0}>
-              <Text style={[styles.resendLink, countdown > 0 && styles.resendDisabled]}>
+              ¿Aún no lo recibes? No te preocupes, intentemos de nuevo.{' '}
+              <Text
+                style={[styles.resendLink, countdown > 0 && styles.resendDisabled]}
+                onPress={countdown > 0 ? undefined : handleResend}
+              >
                 {countdown > 0 ? `Reenviar en ${countdown}s` : 'Reenviar'}
               </Text>
-            </TouchableOpacity>
+            </Text>
           </View>
         </View>
 
@@ -192,7 +193,8 @@ const styles = StyleSheet.create({
   resendLink: {
     fontSize: 13,
     color: '#3D8FC4',
-    fontWeight: '600',
+    fontWeight: '700',
+    textDecorationLine: 'underline',
   },
   resendDisabled: {
     color: '#bbb',

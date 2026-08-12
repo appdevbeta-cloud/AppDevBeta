@@ -20,7 +20,11 @@ export const useAuthStore = create<AuthState>((set) => ({
     set({ session, user: session?.user ?? null }),
 
   signOut: async () => {
-    await supabase.auth.signOut();
+    try {
+      await supabase.auth.signOut();
+    } catch {
+      // El backend puede no estar disponible — la sesión local se limpia igual.
+    }
     set({ session: null, user: null });
   },
 

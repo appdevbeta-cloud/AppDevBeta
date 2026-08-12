@@ -2,6 +2,7 @@ import { View, Text, TouchableOpacity, StyleSheet, Image, ScrollView } from 'rea
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { APP_CONFIG } from '@/constants/config';
 
 const RULES = [
   {
@@ -34,7 +35,7 @@ export default function OnboardingWelcome() {
         <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
           <Image source={require('@/assets/logo-waggle.png')} style={styles.logo} resizeMode="contain" />
 
-          <Text style={styles.title}>¡Bienvenido a WagglePet!</Text>
+          <Text style={styles.title}>¡Bienvenido a {APP_CONFIG.name}!</Text>
           <Text style={styles.subtitle}>Por favor, sigue estas normas.</Text>
 
           {RULES.map((r, i) => (

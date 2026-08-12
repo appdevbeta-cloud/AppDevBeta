@@ -83,9 +83,8 @@ export default function PhoneScreen() {
                 <View style={styles.underline} />
 
                 <Text style={styles.legal}>
-                  Al ingresar tu número, aceptas recibir mensajes de texto relacionados a tu cuenta,
-                  como códigos de verificación y alertas.{'\n\n'}
-                  La frecuencia de los mensajes varía y se pueden aplicar tarifas de datos.
+                  Al ingresar tu número telefónico para iniciar sesión, das consentimiento para recibir mensajes asociados a tu cuenta:{'\n\n'}
+                  códigos de verificación, notificaciones, recordatorios (p. ej.: Likes, matches, mensajes sin leer).
                 </Text>
               </View>
 

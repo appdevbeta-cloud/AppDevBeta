@@ -57,7 +57,7 @@ export default function LoginEmailScreen() {
         );
         return;
       }
-      router.replace('/(tabs)/match' as any);
+      router.replace('/hub' as any);
     } catch {
       Alert.alert('Error', 'Ocurrió un error inesperado. Intenta de nuevo.');
     } finally {

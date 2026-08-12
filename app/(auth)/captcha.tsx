@@ -1,17 +1,33 @@
-import { View, Text, TouchableOpacity, StyleSheet, Image, ActivityIndicator } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Image, ActivityIndicator, Alert } from 'react-native';
 import { useState } from 'react';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { TEST_REGISTERED_PHONE } from '@/constants/config';
 
 export default function CaptchaScreen() {
+  const { phone } = useLocalSearchParams<{ phone: string }>();
   const [verifying, setVerifying] = useState(false);
 
   const handleVerify = () => {
     setVerifying(true);
     setTimeout(() => {
       setVerifying(false);
-      router.replace('/(onboarding)/welcome' as any);
+
+      const isRegistered = phone === TEST_REGISTERED_PHONE;
+      if (isRegistered) {
+        router.replace('/hub' as any);
+        return;
+      }
+
+      Alert.alert(
+        'Número no registrado',
+        'No encontramos ninguna cuenta con este número. ¿Deseas registrarte?',
+        [
+          { text: 'Cancelar', style: 'cancel', onPress: () => router.back() },
+          { text: 'Registrarme', onPress: () => router.replace('/(onboarding)/welcome' as any) },
+        ]
+      );
     }, 1500);
   };
 

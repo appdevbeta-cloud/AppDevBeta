@@ -1,29 +1,12 @@
-import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, KeyboardAvoidingView, Platform, Keyboard } from 'react-native';
 import { useRef, useState } from 'react';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useOnboardingStore } from '@/store/onboardingStore';
+import { OnboardingProgressBar } from '@/components/OnboardingProgressBar';
 
-const TOTAL_STEPS = 5;
 const STEP = 2;
-
-function ProgressBar() {
-  return (
-    <View style={pb.wrap}>
-      {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
-        <View key={i} style={[pb.segment, i < STEP ? pb.active : pb.inactive]} />
-      ))}
-    </View>
-  );
-}
-
-const pb = StyleSheet.create({
-  wrap: { flexDirection: 'row', gap: 4, paddingHorizontal: 28, marginBottom: 24 },
-  segment: { flex: 1, height: 3, borderRadius: 2 },
-  active: { backgroundColor: '#F7931E' },
-  inactive: { backgroundColor: '#e0e0e0' },
-});
 
 export default function PetBirthdayScreen() {
   const setPetBirthday = useOnboardingStore((s) => s.setPetBirthday);
@@ -51,6 +34,7 @@ export default function PetBirthdayScreen() {
   const handleYyyy = (t: string) => {
     const v = t.replace(/[^0-9]/g, '').slice(0, 4);
     setYyyy(v);
+    if (v.length === 4) Keyboard.dismiss();
   };
 
   const handleCheck = () => {
@@ -67,60 +51,65 @@ export default function PetBirthdayScreen() {
           <Text style={styles.backArrow}>←</Text>
         </TouchableOpacity>
 
-        <ProgressBar />
+        <OnboardingProgressBar step={STEP} />
 
-        <View style={styles.content}>
-          <Text style={styles.title}>¿Cuándo nació{'\n'}tu mascota?</Text>
-
-          <View style={styles.dateRow}>
-            <TextInput
-              ref={mmRef}
-              style={styles.dateInput}
-              placeholder="MM"
-              placeholderTextColor="#bbb"
-              keyboardType="number-pad"
-              maxLength={2}
-              value={mm}
-              onChangeText={handleMm}
-              autoFocus
-            />
-            <Text style={styles.dateSep}>/</Text>
-            <TextInput
-              ref={ddRef}
-              style={styles.dateInput}
-              placeholder="DD"
-              placeholderTextColor="#bbb"
-              keyboardType="number-pad"
-              maxLength={2}
-              value={dd}
-              onChangeText={handleDd}
-            />
-            <Text style={styles.dateSep}>/</Text>
-            <TextInput
-              ref={yyyyRef}
-              style={[styles.dateInput, styles.dateInputYear]}
-              placeholder="AAAA"
-              placeholderTextColor="#bbb"
-              keyboardType="number-pad"
-              maxLength={4}
-              value={yyyy}
-              onChangeText={handleYyyy}
-            />
-          </View>
-          <View style={styles.underline} />
-
-          <Text style={styles.hint}>
-            El perfil muestra la edad de tu mascota, no la fecha exacta.
-          </Text>
-        </View>
-
-        <TouchableOpacity
-          style={[styles.fab, isValid && styles.fabActive]}
-          onPress={handleCheck}
-          disabled={!isValid}
+        <KeyboardAvoidingView
+          style={styles.flex}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
-          <Text style={styles.fabIcon}>✓</Text>
-        </TouchableOpacity>
+          <View style={styles.content}>
+            <Text style={styles.title}>¿Cuándo nació{'\n'}tu mascota?</Text>
+
+            <View style={styles.dateRow}>
+              <TextInput
+                ref={mmRef}
+                style={styles.dateInput}
+                placeholder="MM"
+                placeholderTextColor="#bbb"
+                keyboardType="number-pad"
+                maxLength={2}
+                value={mm}
+                onChangeText={handleMm}
+                autoFocus
+              />
+              <Text style={styles.dateSep}>/</Text>
+              <TextInput
+                ref={ddRef}
+                style={styles.dateInput}
+                placeholder="DD"
+                placeholderTextColor="#bbb"
+                keyboardType="number-pad"
+                maxLength={2}
+                value={dd}
+                onChangeText={handleDd}
+              />
+              <Text style={styles.dateSep}>/</Text>
+              <TextInput
+                ref={yyyyRef}
+                style={[styles.dateInput, styles.dateInputYear]}
+                placeholder="AAAA"
+                placeholderTextColor="#bbb"
+                keyboardType="number-pad"
+                maxLength={4}
+                value={yyyy}
+                onChangeText={handleYyyy}
+              />
+            </View>
+            <View style={styles.underline} />
+
+            <Text style={styles.hint}>
+              El perfil muestra la edad de tu mascota, no la fecha exacta.
+            </Text>
+          </View>
+
+          <TouchableOpacity
+            style={[styles.fab, isValid && styles.fabActive]}
+            onPress={handleCheck}
+            disabled={!isValid}
+          >
+            <Text style={styles.fabIcon}>✓</Text>
+          </TouchableOpacity>
+        </KeyboardAvoidingView>
       </SafeAreaView>
     </View>
   );
@@ -129,6 +118,7 @@ export default function PetBirthdayScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff' },
   safe: { flex: 1 },
+  flex: { flex: 1 },
   backBtn: { marginTop: 8, marginLeft: 20, width: 44, height: 44, justifyContent: 'center' },
   backArrow: { fontSize: 22, color: '#333' },
   content: { flex: 1, paddingHorizontal: 28, paddingTop: 8 },

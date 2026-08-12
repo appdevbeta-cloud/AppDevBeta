@@ -6,29 +6,9 @@ import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useOnboardingStore } from '@/store/onboardingStore';
+import { OnboardingProgressBar } from '@/components/OnboardingProgressBar';
 
-const TOTAL_STEPS = 5;
 const STEP = 1;
-
-function ProgressBar() {
-  return (
-    <View style={pb.wrap}>
-      {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
-        <View
-          key={i}
-          style={[pb.segment, i < STEP ? pb.active : pb.inactive]}
-        />
-      ))}
-    </View>
-  );
-}
-
-const pb = StyleSheet.create({
-  wrap: { flexDirection: 'row', gap: 4, paddingHorizontal: 28, marginBottom: 24 },
-  segment: { flex: 1, height: 3, borderRadius: 2 },
-  active: { backgroundColor: '#F7931E' },
-  inactive: { backgroundColor: '#e0e0e0' },
-});
 
 export default function PetNameScreen() {
   const setPetName = useOnboardingStore((s) => s.setPetName);
@@ -60,7 +40,7 @@ export default function PetNameScreen() {
           <Text style={styles.backArrow}>←</Text>
         </TouchableOpacity>
 
-        <ProgressBar />
+        <OnboardingProgressBar step={STEP} />
 
         <View style={styles.content}>
           <Text style={styles.title}>¿Cómo se llama{'\n'}tu mascota?</Text>

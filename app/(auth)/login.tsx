@@ -84,7 +84,7 @@ export default function LoginScreen() {
             onPress={() => router.push('/(auth)/register' as any)}
             style={styles.linkWrap}
           >
-            <Text style={styles.linkText}>¿No tienes cuenta? Crear una</Text>
+            <Text style={styles.linkText}>¿No tienes cuenta? Registrate</Text>
           </TouchableOpacity>
         </View>
       </SafeAreaView>
